@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --brand-blue: #0A3D91;
+  --brand-red: #D62828;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(100,100,100,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100,100,100,0.5); }
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.dark .glass {
+  background: rgba(26, 35, 50, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+.dark .glass-card {
+  background: rgba(26, 35, 50, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #0A3D91, #1a5fc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Shimmer effect */
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background-size: 1000px 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Grid pattern bg */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(10,61,145,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10,61,145,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.dark .grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+}
+
+/* Glow */
+.glow-blue { box-shadow: 0 0 40px rgba(10, 61, 145, 0.15); }
+.glow-blue { box-shadow: 0 0 40px rgba(10, 61, 145, 0.15); }
+.glow-amber { box-shadow: 0 0 40px rgba(214, 40, 40, 0.12); }
+
+/* Sidebar transition */
+.sidebar-link {
+  position: relative;
+  transition: all 0.2s ease;
+}
+.sidebar-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background: #0A3D91;
+  border-radius: 0 3px 3px 0;
+  transition: height 0.2s ease;
+}
+.sidebar-link.active::before { height: 60%; }
+.sidebar-link:hover::before { height: 30%; }
+
+/* Kanban drag */
+.kanban-card { cursor: grab; transition: all 0.2s; }
+.kanban-card:active { cursor: grabbing; }
+.kanban-card.dragging { opacity: 0.5; transform: rotate(2deg); }
+
+/* Typing indicator */
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+.typing-dot {
+  animation: typingBounce 1.4s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Gradient mesh animation for login + dashboard */
+@keyframes meshShift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(3%, -2%) scale(1.05); }
+  66% { transform: translate(-2%, 3%) scale(0.98); }
+}
+.mesh-blob {
+  animation: meshShift 12s ease-in-out infinite;
+}
+
+/* Dashboard gradient mesh background */
+.dashboard-bg {
+  background: #f5f6f8;
+  position: relative;
+  overflow-x: hidden;
+}
+.dark .dashboard-bg {
+  background: #0d1117;
+}
+.dark .dashboard-bg::before {
+  content: '';
+  position: fixed;
+  top: -10%;
+  right: -5%;
+  width: 600px;
+  height: 600px;
+  background: rgba(10, 61, 145, 0.15);
+  border-radius: 50%;
+  filter: blur(120px);
+  animation: meshShift 14s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+.dark .dashboard-bg::after {
+  content: '';
+  position: fixed;
+  bottom: -10%;
+  left: 10%;
+  width: 500px;
+  height: 500px;
+  background: rgba(214, 40, 40, 0.08);
+  border-radius: 50%;
+  filter: blur(100px);
+  animation: meshShift 16s ease-in-out infinite;
+  animation-delay: 4s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Glass card for dashboard — light + dark */
+.dash-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+.dark .dash-card {
+  background: rgba(26, 35, 50, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Gradient accent for KPI icons */
+.gradient-blue-red {
+  background: linear-gradient(135deg, #0A3D91, #D62828);
+}
+.gradient-blue {
+  background: linear-gradient(135deg, #0A3D91, #1a5fc4);
+}
+.gradient-red {
+  background: linear-gradient(135deg, #D62828, #e84a4a);
+}
+
+/* Blue-red gradient text */
+.gradient-text-blue-red {
+  background: linear-gradient(135deg, #0A3D91, #D62828);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Dashboard sidebar gradient */
+.sidebar-gradient {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.dark .sidebar-gradient {
+  background: linear-gradient(180deg, #0d1117 0%, #1a2332 100%);
+}
+
+/* Dashboard header glass */
+.dash-header {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.dark .dash-header {
+  background: rgba(13, 17, 23, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Dark grid background for dashboard */
+.dash-grid-bg {
+  background-image: none;
+}
+.dark .dash-grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Dashboard text colors */
+.dash-text { color: #1a1a1a; }
+.dark .dash-text { color: #e5e7eb; }
+.dash-text-muted { color: #6b7280; }
+.dark .dash-text-muted { color: #9ca3af; }
+.dash-border { border-color: rgba(0,0,0,0.08); }
+.dark .dash-border { border-color: rgba(255,255,255,0.07); }
+.dash-hover { background: rgba(0,0,0,0.03); }
+.dark .dash-hover { background: rgba(255,255,255,0.05); }
+.dash-input-bg {
+  background: rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.08);
+  color: #1a1a1a;
+}
+.dark .dash-input-bg {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #e5e7eb;
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid rgba(10, 61, 145, 0.5);
+  outline-offset: 2px;
+}
+
+/* Monospace data fields */
+.font-mono-data {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: -0.02em;
+}
